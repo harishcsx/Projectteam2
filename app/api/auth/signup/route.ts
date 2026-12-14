@@ -18,7 +18,7 @@ export async function POST(req: Request) {
     await prisma.streak.create({ data: { userId: user.id } });
     const token = await signToken({ sub: user.id, email: user.email, name: user.name, role: user.role });
     const res = ok({ id: user.id, name: user.name, email: user.email, role: user.role }, { status: 201 });
-    res.cookies.set(COOKIE_NAME, token, cookieOptions);
+    res.cookies.set(COOKIE_NAME, token, cookieOptions(req));
     return res;
   } catch (e) {
     return handleError(e);

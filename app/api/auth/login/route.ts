@@ -13,7 +13,7 @@ export async function POST(req: Request) {
     if (!user || !(await verifyPassword(b.password, user.passwordHash))) return fail("Email or password is incorrect", 401);
     const token = await signToken({ sub: user.id, email: user.email, name: user.name, role: user.role });
     const res = ok({ id: user.id, name: user.name, email: user.email, role: user.role });
-    res.cookies.set(COOKIE_NAME, token, cookieOptions);
+    res.cookies.set(COOKIE_NAME, token, cookieOptions(req));
     return res;
   } catch (e) {
     return handleError(e);

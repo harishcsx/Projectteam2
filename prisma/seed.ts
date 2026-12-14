@@ -81,6 +81,14 @@ async function seedUsers() {
   ];
   for (const u of demo) await prisma.user.upsert({ where: { email: u.email }, create: { ...u, passwordHash }, update: { name: u.name, role: u.role } });
 
+  // Extra test account requested by the project owner (fake credentials, local testing only).
+  const testHash = await hashPassword("123hx");
+  await prisma.user.upsert({
+    where: { email: "harish@gmail.com" },
+    create: { email: "harish@gmail.com", name: "Harish", role: "STUDENT", passwordHash: testHash },
+    update: { passwordHash: testHash },
+  });
+
   const { students, issues } = loadStudents();
   for (const i of issues) console.warn(`  skipped ${i.file}:${i.line} (${i.id ?? "?"}): ${i.reason}`);
   let n = 0;

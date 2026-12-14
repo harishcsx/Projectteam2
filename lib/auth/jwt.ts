@@ -37,10 +37,18 @@ export async function verifyToken(token: string | undefined): Promise<TokenPaylo
   }
 }
 
-export const cookieOptions = {
-  httpOnly: true,
-  secure: process.env.NODE_ENV === "production",
-  sameSite: "lax" as const,
-  path: "/",
-  maxAge: MAX_AGE,
-};
+/**
+ * The cookie is `secure` whenever the request arrived over HTTPS (directly or
+ * behind a proxy). Browsers drop secure cookies on plain http://localhost, so a
+ * production build served locally over HTTP must not set the flag.
+ */
+export function cookieOptions(req: Request) {
+  const proto = req.headers.get("x-forwarded-proto")?.split(",")[0]?.trim() ?? new URL(req.url).protocol.replace(":", "");
+  return {
+    httpOnly: true,
+    secure: proto === "https",
+    sameSite: "lax" as const,
+    path: "/",
+    maxAge: MAX_AGE,
+  };
+}
