@@ -165,8 +165,9 @@ export function nextMilestone(c: MilestoneContext, earned: Set<string>) {
     const cur = milestoneProgress(m.code, c);
     return { code: m.code, title: m.title, icon: m.icon, current: Math.min(cur, m.target), target: m.target, ratio: Math.min(1, cur / m.target), remaining: Math.max(0, m.target - cur) };
   });
-  cands.sort((a, b) => b.ratio - a.ratio || a.remaining - b.remaining);
-  const n = cands[0];
+  const open = cands.filter((c) => c.ratio < 1);
+  open.sort((a, b) => b.ratio - a.ratio || a.remaining - b.remaining);
+  const n = open[0];
   if (!n) return null;
   const unit = UNIT[n.code];
   const plural = unit.startsWith("%") || n.remaining === 1 ? unit : `${unit}s`;
