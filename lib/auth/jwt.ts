@@ -12,10 +12,27 @@ export interface TokenPayload {
   role: AppRole;
 }
 
+const DEV_FALLBACK_SECRET = "skillscope-dev-only-secret-not-for-production";
+
 function secret() {
-  const s = process.env.JWT_SECRET;
-  if (!s || s.length < 16) throw new Error("JWT_SECRET is missing or too short (min 16 chars). Set it in .env");
+  let s = process.env.JWT_SECRET;
+  if (!s || s.length < 16) {
+    if (process.env.NODE_ENV === "production") throw new Error("JWT_SECRET is missing or too short (min 16 chars). Set it in .env");
+    s = DEV_FALLBACK_SECRET; // development only, so a missing .env value doesn't break login
+  }
   return new TextEncoder().encode(s);
+}
+
+/**
+ * Skip-login mode: visitors are signed in automatically as the demo student.
+ * On by default in development; set SKIP_LOGIN="false" to turn it off.
+ * In production it is off unless SKIP_LOGIN="true".
+ */
+export function skipLoginEnabled(): boolean {
+  const v = process.env.SKIP_LOGIN?.toLowerCase();
+  if (v === "true") return true;
+  if (v === "false") return false;
+  return process.env.NODE_ENV !== "production";
 }
 
 export async function signToken(p: TokenPayload): Promise<string> {
