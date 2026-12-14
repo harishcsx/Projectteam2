@@ -118,7 +118,8 @@ export function planPath(input: PlanInput): PlannedStep[] {
       estMinutes: res ? Math.round(res.hours * 60 * pace) : null,
       priority: priority.get(skillId)!,
       reason: reason.get(skillId) ?? "",
-      status: prereqs.every((p) => isSatisfied(p, profile) || keep.has(p)) ? "AVAILABLE" : "LOCKED",
+      // same rule as the skill tree: unlocked only when every prerequisite is evidenced or mastered
+      status: prereqs.every((p) => isSatisfied(p, profile)) ? "AVAILABLE" : "LOCKED",
     };
   });
 }

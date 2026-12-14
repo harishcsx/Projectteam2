@@ -142,13 +142,13 @@ export default function PathPage() {
         <Progress value={(done / Math.max(1, path.steps.length)) * 100} className="h-2" />
 
         <ol className="relative space-y-4 border-l border-white/10 pl-6">
-          {path.steps.map((s) => {
+          {path.steps.map((s, idx) => {
             const st = STATUS[s.status];
             const active = s.status === "AVAILABLE" || s.status === "IN_PROGRESS";
             return (
               <li key={s.id} className="relative">
                 <span className={cn("absolute -left-[37px] top-4 grid h-6 w-6 place-items-center rounded-full border-2 text-[10px] font-bold", st.cls)}>
-                  {s.status === "DONE" ? <CheckCircle2 className="h-4 w-4" /> : s.status === "LOCKED" ? <Lock className="h-3 w-3" /> : s.order}
+                  {s.status === "DONE" ? <CheckCircle2 className="h-4 w-4" /> : s.status === "LOCKED" ? <Lock className="h-3 w-3" /> : idx + 1}
                 </span>
                 <Card className={cn("p-4", s.status === "LOCKED" && "opacity-60", s.status === "SKIPPED" && "opacity-50", s.status === "IN_PROGRESS" && "border-teal/40")}>
                   <div className="flex flex-wrap items-start justify-between gap-2">
@@ -201,12 +201,12 @@ export default function PathPage() {
                   {active && (
                     <>
                       <div className="mt-3 flex flex-wrap gap-2">
-                        {s.status === "AVAILABLE" && (
+                        {s.status === "AVAILABLE" && s.resource?.type !== "QUIZ" && (
                           <Button size="sm" onClick={() => event(s, "STARTED")} disabled={!!busy}>
                             {busy === s.id + "STARTED" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />} Start
                           </Button>
                         )}
-                        {s.status === "IN_PROGRESS" && (
+                        {s.status === "IN_PROGRESS" && s.resource?.type !== "QUIZ" && (
                           <>
                             <Button size="sm" onClick={() => setCompleteStep(s)} disabled={!!busy}><CheckCircle2 className="h-4 w-4" /> Complete</Button>
                             <Button size="sm" variant="secondary" onClick={() => event(s, "STARTED", { minutes: 30 })} disabled={!!busy}><Timer className="h-4 w-4" /> Log 30 min</Button>

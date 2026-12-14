@@ -57,8 +57,9 @@ export async function handleStepEvent(userId: string, stepId: string, kind: Adap
     await recomputeUserSkills(userId);
     // BKT-lite update wins over the evidence-based estimate unless that is already higher
     const recomputed = await prisma.userSkill.findUnique({ where: { userId_skillId: { userId, skillId: step.skillId } } });
-    await prisma.userSkill.update({ where: { userId_skillId: { userId, skillId: step.skillId } }, data: { mastery: Math.max(m1, recomputed?.mastery ?? 0) } });
-    changes.push(`${skill} mastery ${Math.round(m0 * 100)}% → ${Math.round(m1 * 100)}%.`);
+    const mFinal = Math.max(m1, recomputed?.mastery ?? 0);
+    await prisma.userSkill.update({ where: { userId_skillId: { userId, skillId: step.skillId } }, data: { mastery: mFinal } });
+    changes.push(`${skill} mastery ${Math.round(m0 * 100)}% → ${Math.round(mFinal * 100)}%.`);
     minutes = Math.max(0, Math.round(payload.actualMinutes ?? (res ? res.hours * 60 : 0)));
     await prisma.pathStep.update({
       where: { id: stepId },
@@ -67,7 +68,8 @@ export async function handleStepEvent(userId: string, stepId: string, kind: Adap
     xp = kind === "COMPLETED" ? xpForStep(res?.hours ?? 1) : PROGRESS.xp.quizPassed;
     qualifying = true;
 
-    if (kind === "COMPLETED" && res && payload.actualMinutes) {
+    // quizzes are too short to say anything about learning pace
+    if (kind === "COMPLETED" && res && res.type !== "QUIZ" && payload.actualMinutes) {
       const profile = await prisma.studentProfile.findUnique({ where: { userId } });
       const { pace, ratio } = updatePace(profile?.paceFactor ?? 1, payload.actualMinutes, res.hours);
       await prisma.studentProfile.update({ where: { userId }, data: { paceFactor: pace } });
@@ -75,7 +77,12 @@ export async function handleStepEvent(userId: string, stepId: string, kind: Adap
         changes.push(`Your pace factor is now ${pace.toFixed(2)}× (this step took ${Math.round(ratio * 100)}% of the estimate); all estimates updated.`);
       const decision = difficultyDecision({ skipsOnSkill: 0, quizFailed: false, ratio, rating: payload.selfRating });
       if (decision === "SKIP_AHEAD") {
-        const upcoming = await prisma.pathStep.findMany({ where: { pathId: step.pathId, status: { in: ["AVAILABLE", "LOCKED"] } }, take: 1, orderBy: { order: "asc" }, include: { skill: true } });
+        const upcoming = await prisma.pathStep.findMany({
+          where: { pathId: step.pathId, status: { in: ["AVAILABLE", "LOCKED"] }, resource: { type: { not: "QUIZ" } } },
+          take: 1,
+          orderBy: { order: "asc" },
+          include: { skill: true },
+        });
         for (const u of upcoming) tuning.levelAdjust[u.skillId] = 1;
         if (upcoming[0]) changes.push(`Fast finish and a ${payload.selfRating}★ rating: ${upcoming[0].skill.name} now starts one level higher.`);
       }

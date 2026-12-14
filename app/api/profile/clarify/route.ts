@@ -5,6 +5,7 @@ import { EVIDENCE_WEIGHTS } from "@/lib/config/weights";
 import { pickClarifyQuestions } from "@/lib/engine/clarify";
 import { getCatalog } from "@/lib/services/catalog";
 import { loadProfileView, recomputeUserSkills } from "@/lib/services/profileService";
+import { evaluateMilestones } from "@/lib/services/progressService";
 
 export const GET = withAuth(async (_req, { user }) => {
   const [catalog, profile] = await Promise.all([getCatalog(), loadProfileView(user.id)]);
@@ -27,5 +28,6 @@ export const POST = withAuth(async (req, { user }) => {
     }),
   });
   await recomputeUserSkills(user.id);
+  await evaluateMilestones(user.id);
   return ok({ saved: valid.length });
 });

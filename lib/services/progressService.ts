@@ -103,8 +103,6 @@ export async function evaluateMilestones(userId: string, opts: { comeback?: bool
 
 export async function getProgress(userId: string, db: PrismaClient = defaultPrisma) {
   const today = istDate();
-  // award anything already met (e.g. mastery from a profile update) so the view is consistent
-  await evaluateMilestones(userId, {}, db);
   const [user, streak, acts, earnedRows, catalog, ctx] = await Promise.all([
     db.user.findUnique({ where: { id: userId }, select: { xp: true } }),
     db.streak.findUnique({ where: { userId } }),
