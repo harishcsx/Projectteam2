@@ -1,0 +1,42 @@
+/** Interest keyword -> role titles it supports. Interest fit is 15% and never overrides skills. */
+export const INTEREST_KEYWORDS: Record<string, string[]> = {
+  data: ["Data Analyst", "Data Scientist"],
+  business: ["Data Analyst"],
+  analytics: ["Data Analyst", "Data Scientist"],
+  research: ["Data Scientist", "UI/UX Designer", "Machine Learning Engineer"],
+  ai: ["Machine Learning Engineer", "AI / LLM Engineer", "Data Scientist"],
+  ml: ["Machine Learning Engineer", "Data Scientist"],
+  nlp: ["AI / LLM Engineer"],
+  llm: ["AI / LLM Engineer"],
+  product: ["Full Stack Developer", "AI / LLM Engineer", "UI/UX Designer"],
+  backend: ["Backend Developer", "Full Stack Developer"],
+  systems: ["Backend Developer", "DevOps Engineer"],
+  frontend: ["Frontend Developer", "Full Stack Developer"],
+  web: ["Frontend Developer", "Full Stack Developer"],
+  "full stack": ["Full Stack Developer"],
+  design: ["UI/UX Designer", "Frontend Developer"],
+  ux: ["UI/UX Designer"],
+  psychology: ["UI/UX Designer"],
+  art: ["UI/UX Designer"],
+  devops: ["DevOps Engineer"],
+  cloud: ["Cloud Engineer", "DevOps Engineer"],
+  networks: ["Cybersecurity Analyst", "Cloud Engineer"],
+  security: ["Cybersecurity Analyst"],
+  testing: ["QA / Test Automation Engineer"],
+  quality: ["QA / Test Automation Engineer"],
+  "competitive programming": ["Backend Developer"],
+  robotics: ["Machine Learning Engineer"],
+  manufacturing: ["Data Analyst", "Machine Learning Engineer"],
+  energy: ["Data Analyst"],
+  construction: ["Data Analyst"],
+};
+
+/** 6-question RIASEC mini quiz. Each "yes" adds to one Holland code letter. */
+export const RIASEC_QUESTIONS = [
+  { code: "R", text: "I like building, fixing or setting up hardware and tools." },
+  { code: "I", text: "I enjoy figuring out why something works, puzzles and analysis." },
+  { code: "A", text: "I like designing things that look good and feel right to use." },
+  { code: "S", text: "I enjoy helping, interviewing or teaching people." },
+  { code: "E", text: "I like leading, pitching ideas and convincing others." },
+  { code: "C", text: "I like organised data, clear rules and getting details right." },
+] as const;

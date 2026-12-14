@@ -1,0 +1,13 @@
+title,domain,required,preferred,riasec,description
+Data Analyst,Data,SQL:2;Microsoft Excel:2;Statistics:2;Data Visualization:2,Python:1;Tableau:2;Power BI:2;Communication:2,CIE,Turns business data into dashboards and decisions.
+Data Scientist,Data,Python:3;Statistics:3;Pandas:2;Machine Learning:2;SQL:2,Deep Learning:1;Data Visualization:2;Communication:2,IRC,Builds statistical and ML models to answer open questions with data.
+Machine Learning Engineer,AI,Python:3;Machine Learning:3;Deep Learning:2;Git:2,PyTorch:2;MLOps:2;Docker:2,IRC,"Trains, ships and maintains machine learning models in production."
+AI / LLM Engineer,AI,Python:3;Large Language Models:2;REST APIs:2;Git:2,Natural Language Processing:2;FastAPI:2;Docker:1,IRE,Builds applications on top of large language models.
+Backend Developer,Software,Programming Fundamentals:3;REST APIs:2;SQL:2;Git:2,Docker:2;System Design:1;PostgreSQL:2,IRC,Designs and builds server-side APIs and data stores.
+Frontend Developer,Software,HTML:3;CSS:3;JavaScript:3;React:2;Git:2,TypeScript:2;Next.js:2;UI Design:1,AIR,Builds accessible interactive user interfaces for the web.
+Full Stack Developer,Software,JavaScript:3;React:2;Node.js:2;SQL:2;Git:2,TypeScript:2;Docker:1;System Design:1,IRA,"Ships features end to end across UI, API and database."
+DevOps Engineer,Infrastructure,Linux:3;Docker:2;CI/CD:2;Git:2,Kubernetes:2;Amazon Web Services (AWS):2;Python:1,RIC,"Automates builds, deployments and infrastructure."
+Cloud Engineer,Infrastructure,Amazon Web Services (AWS):2;Linux:2;Computer Networking:2,Microsoft Azure:1;Docker:2;Kubernetes:1,RIC,Designs and operates cloud infrastructure.
+QA / Test Automation Engineer,Software,Software Testing:3;Programming Fundamentals:2;Git:1,Selenium:2;Playwright:2;CI/CD:1,CIR,Ensures software quality with automated tests.
+Cybersecurity Analyst,Security,Computer Networking:3;Linux:2;Network Security:2,Ethical Hacking:2;Python:1,IRC,"Monitors, tests and defends networks and systems."
+UI/UX Designer,Design,UI Design:3;UX Research:2;Figma:3;Wireframing:2,HTML:1;CSS:1;Communication:2,AIS,Researches users and designs usable interfaces.

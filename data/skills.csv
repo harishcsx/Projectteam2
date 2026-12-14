@@ -1,0 +1,58 @@
+name,category,prerequisites
+Programming Fundamentals,Foundations,
+Python,Programming,Programming Fundamentals
+Java,Programming,Programming Fundamentals
+C++,Programming,Programming Fundamentals
+Data Structures and Algorithms,Foundations,Programming Fundamentals
+Git,Tools,
+Linux,Tools,
+HTML,Web,
+CSS,Web,HTML
+JavaScript,Web,Programming Fundamentals;HTML
+TypeScript,Web,JavaScript
+React,Web,JavaScript;CSS
+Next.js,Web,React;TypeScript
+Node.js,Backend,JavaScript
+Express.js,Backend,Node.js
+REST APIs,Backend,Programming Fundamentals
+FastAPI,Backend,Python;REST APIs
+Django,Backend,Python;REST APIs
+Spring Boot,Backend,Java;REST APIs
+SQL,Data,
+PostgreSQL,Data,SQL
+MongoDB,Data,
+Data Modeling,Data,SQL
+System Design,Backend,REST APIs;Data Modeling
+Docker,DevOps,Linux
+Kubernetes,DevOps,Docker
+CI/CD,DevOps,Git
+Amazon Web Services (AWS),Cloud,Linux
+Microsoft Azure,Cloud,Linux
+Microsoft Excel,Data,
+Statistics,Data,
+Pandas,Data,Python
+NumPy,Data,Python
+Data Visualization,Data,Statistics
+Tableau,Data,Data Visualization
+Power BI,Data,Data Visualization
+Machine Learning,AI,Python;Statistics;Pandas;NumPy
+Scikit-learn,AI,Machine Learning
+Deep Learning,AI,Machine Learning
+PyTorch,AI,Deep Learning
+TensorFlow,AI,Deep Learning
+Natural Language Processing,AI,Deep Learning
+Large Language Models,AI,Natural Language Processing
+MLOps,AI,Machine Learning;Docker
+Software Testing,QA,Programming Fundamentals
+Selenium,QA,Software Testing
+Playwright,QA,Software Testing;JavaScript
+Computer Networking,Security,
+Network Security,Security,Computer Networking;Linux
+Ethical Hacking,Security,Network Security
+UI Design,Design,
+UX Research,Design,
+Figma,Design,UI Design
+Wireframing,Design,UI Design
+Communication,Soft Skills,
+Problem Solving,Soft Skills,
+Teamwork,Soft Skills,

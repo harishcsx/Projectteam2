@@ -1,0 +1,40 @@
+alias,skill
+py,Python
+python3,Python
+js,JavaScript
+javascript es6,JavaScript
+ts,TypeScript
+reactjs,React
+react.js,React
+nextjs,Next.js
+node,Node.js
+nodejs,Node.js
+express,Express.js
+postgres,PostgreSQL
+psql,PostgreSQL
+mongo,MongoDB
+k8s,Kubernetes
+aws,Amazon Web Services (AWS)
+azure,Microsoft Azure
+excel,Microsoft Excel
+ms excel,Microsoft Excel
+ml,Machine Learning
+dl,Deep Learning
+nlp,Natural Language Processing
+llm,Large Language Models
+genai,Large Language Models
+generative ai,Large Language Models
+sklearn,Scikit-learn
+tf,TensorFlow
+tableu,Tableau
+powerbi,Power BI
+dsa,Data Structures and Algorithms
+ci cd,CI/CD
+github actions,CI/CD
+ux,UX Research
+ui,UI Design
+rest,REST APIs
+rest api,REST APIs
+cpp,C++
+networking,Computer Networking
+numpy,NumPy

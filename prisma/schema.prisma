@@ -1,0 +1,298 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  STUDENT
+  MENTOR
+  ADMIN
+}
+
+enum SkillState {
+  EVIDENCED
+  INFERRED
+  UNKNOWN
+  STATED_ABSENT
+}
+
+enum RoleSkillKind {
+  REQUIRED
+  PREFERRED
+}
+
+enum ResourceType {
+  COURSE
+  PROJECT
+  VIDEO
+  QUIZ
+}
+
+enum StepStatus {
+  LOCKED
+  AVAILABLE
+  IN_PROGRESS
+  DONE
+  SKIPPED
+}
+
+enum TaskEventKind {
+  STARTED
+  COMPLETED
+  SKIPPED
+  QUIZ_PASSED
+  QUIZ_FAILED
+}
+
+enum MilestoneCategory {
+  STREAK
+  SKILL
+  ROLE
+  EVIDENCE
+  PATH
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         Role     @default(STUDENT)
+  avatarUrl    String?
+  xp           Int      @default(0)
+  level        Int      @default(1)
+  createdAt    DateTime @default(now())
+
+  profile    StudentProfile?
+  skills     UserSkill[]
+  evidence   Evidence[]
+  paths      LearningPath[]
+  events     TaskEvent[]
+  streak     Streak?
+  activities DailyActivity[]
+  milestones UserMilestone[]
+}
+
+model StudentProfile {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  externalId   String?  @unique // id from students.csv
+  degree       String?
+  branch       String?
+  year         Int?
+  bio          String?
+  interests    String[]
+  rawText      String?
+  resumeUrl    String?
+  riasec       String? // e.g. "IRC" from mini quiz
+  completeness Int      @default(0)
+  paceFactor   Float    @default(1.0)
+  flags        String[] // e.g. unmapped:foo, ambiguous
+  updatedAt    DateTime @updatedAt
+}
+
+model Skill {
+  id          String              @id @default(cuid())
+  name        String              @unique
+  category    String
+  description String?
+  aliases     SkillAlias[]
+  prereqs     SkillPrerequisite[] @relation("SkillToPrereq")
+  dependents  SkillPrerequisite[] @relation("PrereqToSkill")
+  roleSkills  RoleSkill[]
+  resources   Resource[]
+  userSkills  UserSkill[]
+  evidence    Evidence[]
+  pathSteps   PathStep[]
+}
+
+model SkillAlias {
+  id      String @id @default(cuid())
+  alias   String @unique
+  skillId String
+  skill   Skill  @relation(fields: [skillId], references: [id], onDelete: Cascade)
+}
+
+model SkillPrerequisite {
+  skillId       String
+  prereqSkillId String
+  skill         Skill  @relation("SkillToPrereq", fields: [skillId], references: [id], onDelete: Cascade)
+  prereq        Skill  @relation("PrereqToSkill", fields: [prereqSkillId], references: [id], onDelete: Cascade)
+
+  @@id([skillId, prereqSkillId])
+}
+
+model JobRole {
+  id          String         @id @default(cuid())
+  title       String         @unique
+  domain      String
+  description String?
+  riasec      String
+  skills      RoleSkill[]
+  paths       LearningPath[]
+}
+
+model RoleSkill {
+  roleId     String
+  skillId    String
+  kind       RoleSkillKind
+  level      Int
+  importance Float
+  role       JobRole       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  skill      Skill         @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, skillId])
+}
+
+model Resource {
+  id       String         @id @default(cuid())
+  title    String
+  provider String
+  skillId  String
+  skill    Skill          @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  level    Int
+  type     ResourceType
+  hours    Float
+  cost     String
+  url      String?
+  stats    ResourceStats?
+  steps    PathStep[]
+
+  @@unique([title, skillId])
+}
+
+model ResourceStats {
+  resourceId     String   @id
+  resource       Resource @relation(fields: [resourceId], references: [id], onDelete: Cascade)
+  alpha          Float    @default(1)
+  beta           Float    @default(1)
+  avgActualHours Float?
+}
+
+model UserSkill {
+  userId     String
+  skillId    String
+  state      SkillState
+  level      Int        @default(0)
+  confidence Float      @default(0)
+  mastery    Float      @default(0)
+  updatedAt  DateTime   @updatedAt
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  skill      Skill      @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@id([userId, skillId])
+}
+
+model Evidence {
+  id         String   @id @default(cuid())
+  userId     String
+  skillId    String
+  type       String
+  origin     String   @default("PROFILE") // PROFILE (from profile text/form) | APP (steps, quizzes, clarify, add proof)
+  sourceText String
+  weight     Float
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  skill      Skill    @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model LearningPath {
+  id        String     @id @default(cuid())
+  userId    String
+  roleId    String
+  version   Int        @default(1)
+  history   Json       @default("[]") // [{version, at, changes: string[]}]
+  createdAt DateTime   @default(now())
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role      JobRole    @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  steps     PathStep[]
+
+  @@index([userId])
+}
+
+model PathStep {
+  id            String       @id @default(cuid())
+  pathId        String
+  skillId       String
+  resourceId    String?
+  order         Int
+  status        StepStatus   @default(LOCKED)
+  ifThenPlan    String?
+  note          String?
+  startedAt     DateTime?
+  completedAt   DateTime?
+  actualMinutes Int?
+  selfRating    Int?
+  path          LearningPath @relation(fields: [pathId], references: [id], onDelete: Cascade)
+  skill         Skill        @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  resource      Resource?    @relation(fields: [resourceId], references: [id], onDelete: SetNull)
+  events        TaskEvent[]
+}
+
+model TaskEvent {
+  id        String        @id @default(cuid())
+  userId    String
+  stepId    String?
+  kind      TaskEventKind
+  payload   Json          @default("{}")
+  createdAt DateTime      @default(now())
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  step      PathStep?     @relation(fields: [stepId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+}
+
+model Streak {
+  userId            String  @id
+  current           Int     @default(0)
+  best              Int     @default(0)
+  lastActiveDate    String?
+  freezes           Int     @default(1)
+  weeklyGoalMinutes Int     @default(180)
+  resets            Int     @default(0)
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model DailyActivity {
+  userId     String
+  date       String
+  xp         Int     @default(0)
+  minutes    Int     @default(0)
+  actions    Int     @default(0)
+  qualifying Boolean @default(false)
+  freezeUsed Boolean @default(false)
+  user       User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, date])
+}
+
+model Milestone {
+  id          String            @id @default(cuid())
+  code        String            @unique
+  title       String
+  description String
+  howTo       String
+  icon        String
+  xp          Int
+  category    MilestoneCategory
+  users       UserMilestone[]
+}
+
+model UserMilestone {
+  userId      String
+  milestoneId String
+  achievedAt  DateTime  @default(now())
+  seen        Boolean   @default(false)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  milestone   Milestone @relation(fields: [milestoneId], references: [id], onDelete: Cascade)
+
+  @@id([userId, milestoneId])
+}

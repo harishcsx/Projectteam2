@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 11%;      /* #0F172A */
+    --foreground: 210 40% 96%;
+    --card: 217 33% 17%;            /* #1E293B */
+    --card-foreground: 210 40% 96%;
+    --popover: 217 33% 17%;
+    --popover-foreground: 210 40% 96%;
+    --primary: 173 80% 40%;         /* #14B8A6 */
+    --primary-foreground: 222 47% 11%;
+    --secondary: 215 28% 22%;
+    --secondary-foreground: 210 40% 96%;
+    --muted: 215 28% 22%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 215 28% 25%;
+    --accent-foreground: 210 40% 96%;
+    --destructive: 351 95% 71%;     /* coral, never red */
+    --destructive-foreground: 222 47% 11%;
+    --border: 215 25% 27%;
+    --input: 215 25% 27%;
+    --ring: 173 80% 40%;
+    --radius: 0.85rem;
+  }
+  * { @apply border-border; }
+  html { color-scheme: dark; }
+  body { @apply bg-background text-foreground font-sans antialiased; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+}
+
+@layer utilities {
+  .num { @apply font-display tabular-nums; }
+  .glass { @apply bg-surface/70 backdrop-blur border border-white/5; }
+  .grid-bg {
+    background-image: radial-gradient(rgba(20,184,166,0.12) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+}
+
+/* React Flow dark tweaks */
+.react-flow__attribution { display: none; }
+.react-flow__controls button { background: #1E293B; border-color: #334155; fill: #e2e8f0; }
+.react-flow__controls button:hover { background: #334155; }

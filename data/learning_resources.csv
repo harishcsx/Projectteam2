@@ -1,0 +1,95 @@
+title,provider,skill,level,type,hours,cost,url
+CS50x Introduction to Computer Science,Harvard,Programming Fundamentals,1,COURSE,60,free,https://cs50.harvard.edu/x/
+CS50's Introduction to Programming with Python,Harvard,Python,1,COURSE,40,free,https://cs50.harvard.edu/python/
+Kaggle Learn: Python,Kaggle,Python,1,COURSE,5,free,https://www.kaggle.com/learn/python
+Kaggle Learn: Pandas,Kaggle,Pandas,2,COURSE,4,free,https://www.kaggle.com/learn/pandas
+Kaggle Learn: Intro to SQL,Kaggle,SQL,1,COURSE,3,free,https://www.kaggle.com/learn/intro-to-sql
+Kaggle Learn: Advanced SQL,Kaggle,SQL,3,COURSE,4,free,https://www.kaggle.com/learn/advanced-sql
+SQLBolt interactive lessons,SQLBolt,SQL,1,COURSE,4,free,https://sqlbolt.com/
+PostgreSQL official tutorial,PostgreSQL,PostgreSQL,2,COURSE,6,free,https://www.postgresql.org/docs/current/tutorial.html
+Kaggle Learn: Data Visualization,Kaggle,Data Visualization,1,COURSE,4,free,https://www.kaggle.com/learn/data-visualization
+Khan Academy Statistics and Probability,Khan Academy,Statistics,1,COURSE,30,free,https://www.khanacademy.org/math/statistics-probability
+Tableau free training videos,Tableau,Tableau,1,VIDEO,6,free,https://www.tableau.com/learn/training
+Power BI on Microsoft Learn,Microsoft,Power BI,1,COURSE,8,free,https://learn.microsoft.com/en-us/training/powerplatform/power-bi
+Google Data Analytics Professional Certificate,Google / Coursera,Data Visualization,2,COURSE,180,paid,https://www.coursera.org/professional-certificates/google-data-analytics
+Kaggle Learn: Intro to Machine Learning,Kaggle,Machine Learning,1,COURSE,3,free,https://www.kaggle.com/learn/intro-to-machine-learning
+Kaggle Learn: Intermediate Machine Learning,Kaggle,Scikit-learn,2,COURSE,4,free,https://www.kaggle.com/learn/intermediate-machine-learning
+Google Machine Learning Crash Course,Google,Machine Learning,2,COURSE,15,free,https://developers.google.com/machine-learning/crash-course
+Kaggle Learn: Intro to Deep Learning,Kaggle,Deep Learning,2,COURSE,4,free,https://www.kaggle.com/learn/intro-to-deep-learning
+Practical Deep Learning for Coders,fast.ai,PyTorch,3,COURSE,40,free,https://course.fast.ai/
+Hugging Face Learn courses,Hugging Face,Natural Language Processing,2,COURSE,20,free,https://huggingface.co/learn
+MDN Learn web development,Mozilla,HTML,1,COURSE,20,free,https://developer.mozilla.org/en-US/docs/Learn
+The Odin Project Foundations,The Odin Project,JavaScript,1,COURSE,80,free,https://www.theodinproject.com/
+React official Learn guide,Meta,React,2,COURSE,12,free,https://react.dev/learn
+TypeScript Handbook,Microsoft,TypeScript,2,COURSE,10,free,https://www.typescriptlang.org/docs/handbook/intro.html
+Node.js Learn,OpenJS Foundation,Node.js,2,COURSE,8,free,https://nodejs.org/en/learn
+FastAPI tutorial,FastAPI,FastAPI,2,COURSE,8,free,https://fastapi.tiangolo.com/tutorial/
+Django official tutorial,Django,Django,2,COURSE,6,free,https://docs.djangoproject.com/en/stable/intro/tutorial01/
+System Design Primer,GitHub (donnemartin),System Design,3,COURSE,25,free,https://github.com/donnemartin/system-design-primer
+Learn Git Branching,learngitbranching.js.org,Git,1,COURSE,3,free,https://learngitbranching.js.org/
+Pro Git book,git-scm,Git,2,COURSE,15,free,https://git-scm.com/book/en/v2
+Linux Journey,Linux Journey,Linux,1,COURSE,10,free,https://linuxjourney.com/
+Docker Get Started,Docker,Docker,1,COURSE,4,free,https://docs.docker.com/get-started/
+Kubernetes Basics tutorial,Kubernetes,Kubernetes,2,COURSE,4,free,https://kubernetes.io/docs/tutorials/kubernetes-basics/
+AWS Skill Builder,Amazon,Amazon Web Services (AWS),1,COURSE,8,free,https://skillbuilder.aws/
+Azure Fundamentals (AZ-900),Microsoft,Microsoft Azure,1,COURSE,10,free,https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/
+roadmap.sh role roadmaps,roadmap.sh,System Design,1,VIDEO,2,free,https://roadmap.sh/
+NeetCode roadmap,NeetCode,Data Structures and Algorithms,2,PROJECT,60,free,https://neetcode.io/
+LeetCode practice,LeetCode,Data Structures and Algorithms,2,PROJECT,40,free,https://leetcode.com/
+Selenium documentation,Selenium,Selenium,2,COURSE,6,free,https://www.selenium.dev/documentation/
+Playwright getting started,Microsoft,Playwright,2,COURSE,4,free,https://playwright.dev/docs/intro
+OverTheWire Bandit wargame,OverTheWire,Linux,2,PROJECT,10,free,https://overthewire.org/wargames/bandit/
+TryHackMe beginner paths,TryHackMe,Ethical Hacking,1,PROJECT,20,free,https://tryhackme.com/
+Google UX Design Professional Certificate,Google / Coursera,UX Research,1,COURSE,200,paid,https://www.coursera.org/professional-certificates/google-ux-design
+Build a console library-management system in Java,SkillScope in-app,Java,2,PROJECT,10,free,
+Implement a matrix and linked-list toolkit in C++,SkillScope in-app,C++,2,PROJECT,8,free,
+Style a responsive portfolio page with Flexbox and Grid,SkillScope in-app,CSS,2,PROJECT,6,free,
+Ship a blog with Next.js App Router and server components,SkillScope in-app,Next.js,2,PROJECT,10,free,
+Build a notes REST API with Express.js,SkillScope in-app,Express.js,2,PROJECT,6,free,
+Design and document a CRUD REST API for a college canteen,SkillScope in-app,REST APIs,2,PROJECT,6,free,
+Build a student-records REST service with Spring Boot,SkillScope in-app,Spring Boot,2,PROJECT,10,free,
+Model a hostel-complaints app in MongoDB,SkillScope in-app,MongoDB,2,PROJECT,5,free,
+Design an ER model and schema for a placement cell,SkillScope in-app,Data Modeling,2,PROJECT,5,free,
+Add a GitHub Actions pipeline that tests and builds your project,SkillScope in-app,CI/CD,2,PROJECT,4,free,
+Clean and pivot a sales sheet in Microsoft Excel,SkillScope in-app,Microsoft Excel,2,PROJECT,4,free,
+Vectorise a marks-analysis script with NumPy,SkillScope in-app,NumPy,2,PROJECT,4,free,
+Train an image classifier with TensorFlow/Keras,SkillScope in-app,TensorFlow,2,PROJECT,8,free,
+Build a PDF question-answering bot with an LLM API,SkillScope in-app,Large Language Models,2,PROJECT,8,free,
+Containerise and serve your ML model with Docker and a CI pipeline,SkillScope in-app,MLOps,2,PROJECT,8,free,
+Write a unit and integration test suite for an existing project,SkillScope in-app,Software Testing,2,PROJECT,6,free,
+"Capture and explain traffic with Wireshark: DNS, TCP, HTTP",SkillScope in-app,Computer Networking,2,PROJECT,6,free,
+"Harden a Linux VM: firewall rules, SSH keys, fail2ban",SkillScope in-app,Network Security,2,PROJECT,6,free,
+Redesign a college notice-board screen using visual hierarchy rules,SkillScope in-app,UI Design,2,PROJECT,5,free,
+Prototype a 5-screen mobile app in Figma with components,SkillScope in-app,Figma,2,PROJECT,6,free,
+"Wireframe a canteen ordering flow (low-fi, 6 screens)",SkillScope in-app,Wireframing,2,PROJECT,3,free,
+Present a 5-minute project demo and write a one-page README,SkillScope in-app,Communication,2,PROJECT,3,free,
+Solve 10 structured case problems and write your reasoning,SkillScope in-app,Problem Solving,2,PROJECT,5,free,
+Run a two-week team mini-project with issues and code review,SkillScope in-app,Teamwork,2,PROJECT,8,free,
+Quick check: Amazon Web Services (AWS) (5 MCQs),SkillScope in-app,Amazon Web Services (AWS),2,QUIZ,0.25,free,
+Quick check: CI/CD (5 MCQs),SkillScope in-app,CI/CD,2,QUIZ,0.25,free,
+Quick check: CSS (5 MCQs),SkillScope in-app,CSS,2,QUIZ,0.25,free,
+Quick check: Computer Networking (5 MCQs),SkillScope in-app,Computer Networking,2,QUIZ,0.25,free,
+Quick check: Data Visualization (5 MCQs),SkillScope in-app,Data Visualization,2,QUIZ,0.25,free,
+Quick check: Deep Learning (5 MCQs),SkillScope in-app,Deep Learning,2,QUIZ,0.25,free,
+Quick check: Docker (5 MCQs),SkillScope in-app,Docker,2,QUIZ,0.25,free,
+Quick check: Figma (5 MCQs),SkillScope in-app,Figma,2,QUIZ,0.25,free,
+Quick check: Git (5 MCQs),SkillScope in-app,Git,2,QUIZ,0.25,free,
+Quick check: HTML (5 MCQs),SkillScope in-app,HTML,2,QUIZ,0.25,free,
+Quick check: JavaScript (5 MCQs),SkillScope in-app,JavaScript,2,QUIZ,0.25,free,
+Quick check: Large Language Models (5 MCQs),SkillScope in-app,Large Language Models,2,QUIZ,0.25,free,
+Quick check: Linux (5 MCQs),SkillScope in-app,Linux,2,QUIZ,0.25,free,
+Quick check: Machine Learning (5 MCQs),SkillScope in-app,Machine Learning,2,QUIZ,0.25,free,
+Quick check: Microsoft Excel (5 MCQs),SkillScope in-app,Microsoft Excel,2,QUIZ,0.25,free,
+Quick check: Network Security (5 MCQs),SkillScope in-app,Network Security,2,QUIZ,0.25,free,
+Quick check: Node.js (5 MCQs),SkillScope in-app,Node.js,2,QUIZ,0.25,free,
+Quick check: Pandas (5 MCQs),SkillScope in-app,Pandas,2,QUIZ,0.25,free,
+Quick check: Programming Fundamentals (5 MCQs),SkillScope in-app,Programming Fundamentals,2,QUIZ,0.25,free,
+Quick check: Python (5 MCQs),SkillScope in-app,Python,2,QUIZ,0.25,free,
+Quick check: REST APIs (5 MCQs),SkillScope in-app,REST APIs,2,QUIZ,0.25,free,
+Quick check: React (5 MCQs),SkillScope in-app,React,2,QUIZ,0.25,free,
+Quick check: SQL (5 MCQs),SkillScope in-app,SQL,2,QUIZ,0.25,free,
+Quick check: Software Testing (5 MCQs),SkillScope in-app,Software Testing,2,QUIZ,0.25,free,
+Quick check: Statistics (5 MCQs),SkillScope in-app,Statistics,2,QUIZ,0.25,free,
+Quick check: UI Design (5 MCQs),SkillScope in-app,UI Design,2,QUIZ,0.25,free,
+Quick check: UX Research (5 MCQs),SkillScope in-app,UX Research,2,QUIZ,0.25,free,
+Quick check: Wireframing (5 MCQs),SkillScope in-app,Wireframing,2,QUIZ,0.25,free,
