@@ -19,6 +19,6 @@ export function catalogFromCsv(): Catalog {
         ...r.preferred.map((x) => ({ skillId: x.skill, kind: "PREFERRED" as const, level: x.level, importance: FIT.preferredImportance })),
       ],
     })),
-    resources: loadResources().map((r, i) => ({ id: `R${i}`, ...r, alpha: 1, beta: 1 })),
+    resources: loadResources().map((r, i) => ({ id: `R${i}`, ...r, skillId: r.skill, alpha: 1, beta: 1 })),
   });
 }

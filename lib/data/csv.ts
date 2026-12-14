@@ -18,7 +18,7 @@ const list = (v: string | undefined) =>
 
 function readRecords(file: string): { header: string[]; rows: { line: number; cells: string[] }[] } {
   const text = fs.readFileSync(path.join(DATA_DIR, file), "utf8");
-  const recs = parse(text, { relax_column_count: true, skip_empty_lines: true, info: true, trim: true }) as {
+  const recs = parse(text, { relax_column_count: true, skip_empty_lines: true, info: true, trim: true }) as unknown as {
     record: string[];
     info: { lines: number };
   }[];
