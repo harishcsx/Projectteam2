@@ -1,6 +1,6 @@
 /** Route-handler helpers: consistent { data, error } JSON, zod validation, auth guard. */
 import { NextResponse } from "next/server";
-import { ZodError, type ZodSchema } from "zod";
+import { ZodError, type ZodTypeAny, type z } from "zod";
 import { getCurrentUser, type CurrentUser } from "@/lib/auth/session";
 import type { AppRole } from "@/lib/auth/jwt";
 
@@ -13,7 +13,7 @@ export class HttpError extends Error {
   }
 }
 
-export async function parseBody<T>(req: Request, schema: ZodSchema<T>): Promise<T> {
+export async function parseBody<S extends ZodTypeAny>(req: Request, schema: S): Promise<z.infer<S>> {
   let body: unknown;
   try {
     body = await req.json();

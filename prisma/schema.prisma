@@ -209,7 +209,8 @@ model LearningPath {
   userId    String
   roleId    String
   version   Int        @default(1)
-  history   Json       @default("[]") // [{version, at, changes: string[]}]
+  history   Json       @default("[]") // [{version, at, trigger, changes: string[]}]
+  tuning    Json       @default("{}") // { levelAdjust: {skillId: n}, excludeResourceIds: string[] }
   createdAt DateTime   @default(now())
   user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
   role      JobRole    @relation(fields: [roleId], references: [id], onDelete: Cascade)
