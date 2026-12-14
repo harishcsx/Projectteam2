@@ -29,7 +29,7 @@ export default function Landing() {
       <header className="container relative flex h-16 items-center justify-between">
         <Logo />
         <nav className="flex items-center gap-2">
-          <Link href="/app/about-data" className="hidden text-sm text-slate-400 hover:text-slate-200 sm:block">Data & assumptions</Link>
+          
           <Button asChild variant="ghost"><Link href="/login">Log in</Link></Button>
           <Button asChild><Link href="/signup">Sign up</Link></Button>
         </nav>

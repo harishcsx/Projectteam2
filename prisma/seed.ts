@@ -10,6 +10,7 @@ import { hashPassword } from "../lib/auth/password";
 import { analyzeAndSave } from "../lib/services/profileService";
 import { invalidateCatalog } from "../lib/services/catalog";
 import { seedDemoHistory } from "./seedDemo";
+import { addDays, istDate } from "../lib/engine/progress";
 
 const prisma = new PrismaClient();
 const DEMO_PASSWORD = "demo1234";
@@ -86,7 +87,16 @@ async function seedUsers() {
   for (const s of students) {
     const email = s.id === "S001" ? "student@demo.com" : s.email;
     const user = await prisma.user.upsert({ where: { email }, create: { email, name: s.name, role: "STUDENT", passwordHash }, update: { name: s.name } });
-    await prisma.streak.upsert({ where: { userId: user.id }, create: { userId: user.id }, update: {} });
+    // varied, deterministic activity so the mentor view shows a realistic cohort (demo user is overwritten later)
+    const h = hash01(s.id);
+    const away = Math.floor(h * 12); // days since last active
+    const current = away <= 1 ? 1 + Math.floor(hash01(s.id + "c") * 9) : 0;
+    const last = away >= 11 ? null : addDays(istDate(), -away);
+    await prisma.streak.upsert({
+      where: { userId: user.id },
+      create: { userId: user.id, current, best: Math.max(current, Math.floor(h * 10)), lastActiveDate: last },
+      update: { current, best: Math.max(current, Math.floor(h * 10)), lastActiveDate: last },
+    });
     await analyzeAndSave(
       user.id,
       {
